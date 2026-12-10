@@ -5,7 +5,9 @@ import {
   Check,
   Compass,
   Heart,
+  MapPin,
   Menu,
+  Phone,
   ShieldCheck,
   Sparkles,
   UsersRound,
@@ -149,7 +151,7 @@ function App() {
 
         <div className="header-inner">
           <a className="brand" href="#home" aria-label="Al-Azka home" onClick={closeMenu}>
-            <img src="/al-azka-logo.png" alt="Al-Azka Tours & Travel" />
+            <img src="/al-azka-logo.png?v=2" alt="Al-Azka Tours & Travel" />
           </a>
 
           <button
@@ -355,6 +357,7 @@ function App() {
                   <option value="" disabled>Select a journey</option>
                   <option value="Umrah">Umrah</option>
                   <option value="Hajj">Hajj</option>
+                  <option value="Ziyarat">Ziyarat</option>
                   <option value="Family or group travel">Family or group travel</option>
                   <option value="Other travel enquiry">Other travel enquiry</option>
                 </select>
@@ -381,12 +384,63 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="footer-brand" href="#home" aria-label="Al-Azka home">
-          <img src="/al-azka-logo.png" alt="" />
-        </a>
-        <p>For journeys that mean more.</p>
-        <span className="footer-copy">© {currentYear} AL-AZKA Tours & Travel</span>
-        <a className="back-top" href="#home">Back to top ↑</a>
+        <div className="footer-main">
+          <div className="footer-brand-column">
+            <a className="footer-brand" href="#home" aria-label="Al-Azka home">
+              <img src="/al-azka-logo.png?v=2" alt="" />
+            </a>
+            <p>
+              Thoughtfully planned Hajj, Umrah and Ziyarat journeys, shaped
+              around what matters to you.
+            </p>
+          </div>
+
+          <nav className="footer-column" aria-label="Quick links">
+            <h2 className="footer-heading">Quick links</h2>
+            <a href="#home">Home</a>
+            <a href="#journeys">Umrah</a>
+            <a href="#ziyarat">Ziyarat</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <div className="footer-column">
+            <h2 className="footer-heading">Packages</h2>
+            <a href="#journeys">Umrah packages</a>
+            <a href="#contact">Ziyarat packages</a>
+            <a href="#journeys">Family & private travel</a>
+          </div>
+
+          <div className="footer-column footer-connect">
+            <h2 className="footer-heading">Stay connected</h2>
+            <div className="footer-details">
+              <a className="footer-detail" href="tel:+919049069569">
+                <span className="footer-detail-icon"><Phone size={16} aria-hidden="true" /></span>
+                <span className="footer-detail-copy">
+                  <span className="footer-detail-label">Call us</span>
+                  <span>+91 90490 69569</span>
+                </span>
+              </a>
+              <a
+                className="footer-detail"
+                href="https://maps.google.com/?q=2nd+Floor+Poonam+Tower+Tiranga+Chowk+80+Feet+Road+Dhule"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="footer-detail-icon"><MapPin size={16} aria-hidden="true" /></span>
+                <span className="footer-detail-copy">
+                  <span className="footer-detail-label">Visit us</span>
+                  <span>2nd Floor, Poonam Tower, Tiranga Chowk, 80 Feet Road, Dhule</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span className="footer-copy">© {currentYear} AL-AZKA Tours & Travel</span>
+          <p>For journeys that mean more.</p>
+          <a className="back-top" href="#home">Back to top ↑</a>
+        </div>
       </footer>
     </div>
   )
