@@ -101,7 +101,7 @@ function App() {
     if (!supabase) {
       setFormMessage({
         type: 'error',
-        text: 'The enquiry form is not set up yet. Please configure the Supabase environment variables to receive enquiries.',
+        text: 'The enquiry form is not set up yet. Please configure Supabase and email notifications to receive enquiries.',
       })
       return
     }
@@ -117,14 +117,28 @@ function App() {
 
     setIsSubmitting(true)
 
-    const { error } = await supabase.from('inquiries').insert(inquiry)
+    const { error: insertError } = await supabase.from('inquiries').insert(inquiry)
 
-    setIsSubmitting(false)
-
-    if (error) {
+    if (insertError) {
+      setIsSubmitting(false)
       setFormMessage({
         type: 'error',
         text: 'We could not send your enquiry just now. Please try again in a moment.',
+      })
+      return
+    }
+
+    const { error: emailError } = await supabase.functions.invoke(
+      'send-inquiry-email',
+      { body: inquiry },
+    )
+
+    setIsSubmitting(false)
+
+    if (emailError) {
+      setFormMessage({
+        type: 'error',
+        text: 'Your enquiry was received, but we could not email the team. Please call +91 90490 69569.',
       })
       return
     }

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Roboto", sans-serif;
   color: #173c3b;
   background: #fbfaf7;
   font-synthesis: none;
@@ -18,7 +18,7 @@
   --sand: #eee8dd;
   --paper: #fbfaf7;
   --muted: #737872;
-  --serif: "Playfair Display", Georgia, serif;
+  --serif: "Poppins", sans-serif;
 }
 
 * {
@@ -41,7 +41,7 @@ button,
 input,
 select,
 textarea {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Roboto", sans-serif;
 }
 
 button,
@@ -145,7 +145,15 @@ textarea {
     color 160ms ease,
     background 160ms ease,
     border-color 160ms ease,
-    box-shadow 160ms ease;
+    box-shadow 160ms ease,
+    border-radius 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.main-nav > a:hover,
+.main-nav > a:focus-visible {
+  border-radius: 14px;
+  transform: translateY(-1px) scale(1.03);
 }
 
 .main-nav > a:not(.nav-cta):hover,
@@ -185,6 +193,11 @@ textarea {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   cursor: pointer;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menu-toggle[aria-expanded="true"] {
+  transform: rotate(90deg);
 }
 
 .hero {
@@ -1169,17 +1182,26 @@ textarea {
 
 .footer-brand {
   display: block;
-  width: 136px;
-  height: 57px;
+  width: 194px;
+  height: 80px;
   overflow: hidden;
   background: transparent;
+  transform-origin: left center;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.footer-brand:hover,
+.footer-brand:focus-visible {
+  filter: drop-shadow(0 6px 12px rgb(212 182 140 / 24%));
+  transform: translateY(-2px) scale(1.03);
 }
 
 .footer-brand img {
   display: block;
-  width: 136px;
-  height: 57px;
+  width: 194px;
+  height: 80px;
   object-fit: cover;
+  object-position: center;
 }
 
 .footer-details {
@@ -1384,7 +1406,7 @@ textarea {
     top: 100%;
     right: 0;
     left: 0;
-    display: none;
+    display: flex;
     align-items: stretch;
     gap: 8px;
     padding: 14px 18px 18px;
@@ -1394,11 +1416,23 @@ textarea {
     box-shadow: 0 13px 24px rgb(13 38 36 / 12%);
     backdrop-filter: blur(20px) saturate(150%);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px) scaleY(0.96);
+    transform-origin: top;
+    transition:
+      opacity 180ms ease,
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 220ms;
+    visibility: hidden;
   }
 
   .main-nav.is-open {
-    display: flex;
     flex-direction: column;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scaleY(1);
+    visibility: visible;
   }
 
   .main-nav > a:not(.nav-cta) {
@@ -1614,13 +1648,13 @@ textarea {
   }
 
   .footer-brand {
-    width: 116px;
-    height: 49px;
+    width: 164px;
+    height: 68px;
   }
 
   .footer-brand img {
-    width: 116px;
-    height: 49px;
+    width: 164px;
+    height: 68px;
   }
 
   .footer-bottom {

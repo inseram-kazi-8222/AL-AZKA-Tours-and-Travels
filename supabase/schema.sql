@@ -6,6 +6,7 @@ create table if not exists public.inquiries (
     service_interest in (
       'Umrah',
       'Hajj',
+      'Ziyarat',
       'Family or group travel',
       'Other travel enquiry'
     )
@@ -16,8 +17,24 @@ create table if not exists public.inquiries (
 
 alter table public.inquiries enable row level security;
 
+alter table public.inquiries
+  drop constraint if exists inquiries_service_interest_check;
+
+alter table public.inquiries
+  add constraint inquiries_service_interest_check check (
+    service_interest in (
+      'Umrah',
+      'Hajj',
+      'Ziyarat',
+      'Family or group travel',
+      'Other travel enquiry'
+    )
+  );
+
 revoke all on table public.inquiries from anon, authenticated;
 grant insert on table public.inquiries to anon, authenticated;
+
+drop policy if exists "Allow valid public enquiries" on public.inquiries;
 
 create policy "Allow valid public enquiries"
   on public.inquiries
@@ -29,6 +46,7 @@ create policy "Allow valid public enquiries"
     and service_interest in (
       'Umrah',
       'Hajj',
+      'Ziyarat',
       'Family or group travel',
       'Other travel enquiry'
     )
