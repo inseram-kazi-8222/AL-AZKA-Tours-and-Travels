@@ -10,6 +10,7 @@ import {
   Phone,
   ShieldCheck,
   Sparkles,
+  UserRound,
   UsersRound,
   X,
 } from 'lucide-react'
@@ -64,6 +65,12 @@ const packages = [
     features: ['Flexible arrangements', 'Group enquiries', 'Made around you'],
     tone: 'sand',
   },
+]
+
+const teamMembers = [
+  { number: '01', name: 'Chiraguddin Kazi (Munna Kazi)', designation: 'Designation to be added' },
+  { number: '02', name: 'Iqbal Kazi', designation: 'Designation to be added' },
+  { number: '03', name: 'Saboor Shaikh', designation: 'Designation to be added' },
 ]
 
 const faqs = [
@@ -183,6 +190,7 @@ function App() {
             <a href="#journeys" onClick={closeMenu}>Umrah</a>
             <a href="#ziyarat" onClick={closeMenu}>Ziyarat</a>
             <a href="#about" onClick={closeMenu}>About</a>
+            <a href="#team" onClick={closeMenu}>Our team</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Contacts</a>
           </nav>
         </div>
@@ -318,6 +326,31 @@ function App() {
           </div>
         </section>
 
+        <section className="team-section section-wrap" id="team">
+          <div className="team-heading">
+            <span className="eyebrow">The people behind your journey</span>
+            <h2>Meet your <em>travel team.</em></h2>
+            <p>
+              Real people, thoughtful guidance and support at every step of your journey.
+            </p>
+          </div>
+          <div className="team-grid">
+            {teamMembers.map(({ number, name, designation }) => (
+              <article className="team-card" key={number}>
+                <div className="team-photo-placeholder" role="img" aria-label={`Photo of ${name} coming soon`}>
+                  <UserRound size={58} strokeWidth={1.1} aria-hidden="true" />
+                  <span>PHOTO COMING SOON</span>
+                </div>
+                <div className="team-card-details">
+                  <span className="team-number">TEAM {number}</span>
+                  <h3>{name}</h3>
+                  <p>{designation}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="faq-section section-wrap" id="faq">
           <div className="faq-heading">
             <span className="eyebrow">A few helpful answers</span>
@@ -415,6 +448,7 @@ function App() {
             <a href="#journeys">Umrah</a>
             <a href="#ziyarat">Ziyarat</a>
             <a href="#about">About</a>
+            <a href="#team">Our team</a>
             <a href="#contact">Contact</a>
           </nav>
 
