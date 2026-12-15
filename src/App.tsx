@@ -69,7 +69,7 @@ const packages = [
 
 const teamMembers = [
   { number: '01', name: 'Chiraguddin Kazi (Munna Kazi)', designation: 'Designation to be added' },
-  { number: '02', name: 'Iqbal Kazi', designation: 'Designation to be added' },
+  { number: '02', name: 'Iqbaluddin Kazi', designation: 'Designation to be added' },
   { number: '03', name: 'Saboor Shaikh', designation: 'Designation to be added' },
 ]
 
